@@ -100,11 +100,15 @@ test("only first-level, used, unarchived sessions become tabs, most recent first
 
 test("a long session list is capped, so the row stays one row", () => {
   const { api } = load();
+  api.stripPrefs.set({ enabled: true });
   const ids = Array.from({ length: 30 }, (_, index) => "s" + index);
   const list = { ids, byId: Object.fromEntries(ids.map((id, index) => [id, session(id, { updatedAt: index })])) };
   const { rows } = api.stripRows(list, { archivedSessionIds: [] });
-  assert.equal(rows.length, 12);
+  assert.equal(rows.length, 5);
   assert.equal(rows[0].id, "s29", "the most recent leads the row");
+  const tree = api.RecentStrip({ t: (key) => key, useSessions: () => list, useWorkspaces: () => ({ archivedSessionIds: [] }) });
+  const tabs = tree.children.filter((child) => child.type === "button" && child.props.className.includes("se-recent-tab"));
+  assert.equal(tabs.length, 5, "more than five sessions still draw only five tabs");
 });
 
 test("the strip draws nothing while its switch is off", () => {

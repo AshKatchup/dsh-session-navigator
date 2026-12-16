@@ -151,7 +151,7 @@
     // The recent-session strip: a row of the last sessions used, drawn in DSH's own conversation header — outside
     // the panel and remounted per conversation. The switch therefore lives in a store, and one read of /settings
     // feeds it, so a change made in the settings window reaches a strip that is already on screen.
-    const STRIP_SIZE = 12;
+    const STRIP_SIZE = 5;
 
     const stripPrefs = {
       enabled: false,
